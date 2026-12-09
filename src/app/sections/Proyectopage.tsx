@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { proyecto } from "@/lib/data";
-import { ExportSquare, ExternalDrive } from "iconsax-reactjs"
+import { Export5, Desktop, Mobile, Iphone } from "reicon-react";
 
 export interface LenguajeItem {
     name: string;
@@ -49,7 +49,7 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                 <div className="flex flex-row justify-between items-center">
                                     <h3 className="text-h3">Lenguajes usados</h3>
                                     <button className="boton">
-                                        <ExportSquare size="18" color="#ffffff" />
+                                        <Export5 size="18" color="#ffffff" />
                                     </button>
                                 </div>
                                 <div className="flex flex-row gap-2 flex-1">
@@ -120,7 +120,7 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                 <div className="flex flex-row justify-between items-center">
                                     <h3 className="text-h3">Historial de Github</h3>
                                     <button className="boton">
-                                        <ExportSquare size="18" color="#ffffff" />
+                                        <Export5 size="18" color="#ffffff" />
                                     </button>
                                 </div>
                                 <div></div>
@@ -135,7 +135,7 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                 <div className="flex flex-row justify-between items-center">
                                     <h3 className="text-h3">Estilos usados</h3>
                                     <button className="boton">
-                                        <ExportSquare size="18" color="#ffffff" />
+                                        <Export5 size="18" color="#ffffff" />
                                     </button>
                                 </div>
                                 <div className="bg-fondo rounded-rounded2 p-screen2 border-2 border-border flex flex-col">
@@ -164,7 +164,7 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                 <div className="flex flex-row justify-between items-center">
                                     <h3 className="text-h3">Datos tecnicos</h3>
                                     <button className="boton">
-                                        <ExportSquare size="18" color="#ffffff" />
+                                        <Export5 size="18" color="#ffffff" />
                                     </button>
                                 </div>
                                 <div className="flex flex-row gap-4">
@@ -196,20 +196,20 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                     <section className="flex flex-row justify-between w-full items-center ">
                         <div className="flex flex-row p-1 bg-card border-2 border-border rounded-rounded">
                             <button className="bg-color rounded-rounded py-2.5 px-4 text-fondo flex flex-row items-center gap-2">
-                                <ExternalDrive size="18" color="#222222" />
-                                <h4 className="text-h4 text-fondo">17 pro</h4>
+                                <Iphone size="18" color="#222222" />
+                                <h4 className="text-h4 text-fondo">Iphone</h4>
                             </button>
                             <button className="py-2.5 px-4 text-fondo flex flex-row items-center gap-2">
-                                <ExternalDrive size="18" color="#ffffff" />
+                                <Mobile size="18" color="#ffffff" />
                                 <h4 className="text-h4 text-primario">Android</h4>
                             </button>
                             <button className="py-2.5 px-4 text-fondo flex flex-row items-center gap-2">
-                                <ExternalDrive size="18" color="#ffffff" />
-                                <h4 className="text-h4 text-primario">web</h4>
+                                <Desktop size="18" color="#ffffff" />
+                                <h4 className="text-h4 text-primario">Web</h4>
                             </button>
                         </div>
                         <button className="boton h-fit">
-                            <ExportSquare size="18" color="#ffffff" />
+                            <Export5 size="18" color="#ffffff" />
                         </button>
                     </section>
                     <section className="bg-fondo border-2 border-border rounded-rounded flex-1 p-screen">

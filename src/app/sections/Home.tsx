@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Sticker } from "iconsax-reactjs"
+import { Sticker, Github } from "reicon-react";
 import { GithubHistoryComponent } from "@/components/GithubHistoryComponent";
 import { skill } from "@/lib/data";
 
@@ -47,8 +47,8 @@ export default function Home() {
                                     IR A GITHUB
                                 </h3>
 
-                                <span className="bg-primario rounded-full p-1.5 w-12 h-12">
-                                    <img src="/github.svg" />
+                                <span className="bg-primario rounded-full p-1.5 w-12 h-12 flex justify-center items-center">
+                                    <Github size="36" color="#222222" />
                                 </span>
                             </button>
                         </div>
@@ -72,7 +72,7 @@ export default function Home() {
 
                     {/* propiedad de imagen */}
                     <button onClick={() => window.open("https://unsplash.com/es/@sumaidsingh")} className="anim bg-primario rounded-full py-4 px-6 w-fit text-fondo flex items-center gap-3">
-                        <Sticker size="24" variant="Bold" />
+                        <Sticker size="24" weight="Filled" />
                         <h4 className="text-h4">Imagen de la propiedad de <span className="text-blue-500 cursor-pointer hover:underline">@sumaidsingh</span></h4>
                     </button>
 

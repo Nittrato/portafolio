@@ -10,9 +10,9 @@ export function MeshBackground() {
         className="absolute rounded-full blur-[120px]"
         style={{
           top: -300,
-          right: 100,
-          width: "600px",
-          height: "600px",
+          right: -100,
+          width: "50rem",
+          height: "40rem",
           background:
             "radial-gradient(circle, #42583c 0%, transparent 100%)",
         }}
@@ -30,8 +30,8 @@ export function MeshBackground() {
         style={{
           bottom: -100,
           left: -100,
-          width: "600px",
-          height: "600px",
+          width: "50rem",
+          height: "40rem",
           background:
             "radial-gradient(circle, #42583c 0%, transparent 100%)",
         }}
