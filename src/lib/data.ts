@@ -21,7 +21,17 @@ export const proyecto = [
             {
                 name: "otros"
             }
-        ]
+        ],
+        estilos: {
+            titulo: "Inter - 12rem",
+            cuerpo: "Jetbrains - 2rem, 3rem, 4rem",
+            colores: ["#456779", "#789673", "#896874"],
+        },
+        datos: {
+            version: "1.0243",
+            situacion: "lorem ipsum dolor sit amet consectetur adipiscing elit lorem ipsum dolor sit amet consectetur adipiscing elit",
+            uso: ["4", "50", "48"] /* memoria, espacio, descarga, todfo en MB */
+        }
     },
     {
         id: "2",
@@ -40,7 +50,17 @@ export const proyecto = [
             {
                 name: "otros"
             }
-        ]
+        ],
+        estilos: {
+            titulo: "Inter - 12rem",
+            cuerpo: "Jetbrains - 2rem, 3rem, 4rem",
+            colores: ["#ffff22", "#078753", "#845455"],
+        },
+        datos: {
+            version: "1.0243",
+            situacion: "lorem ipsum dolor sit amet consectetur adipiscing elit lorem ipsum dolor sit amet consectetur adipiscing elit",
+            uso: ["24", "60", "148"] /* memoria, espacio, descarga, todfo en MB */
+        }
     },
     {
         id: "3",
@@ -64,7 +84,17 @@ export const proyecto = [
             {
                 name: "otros"
             }
-        ]
+        ],
+        estilos: {
+            titulo: "Inter - 12rem",
+            cuerpo: "Jetbrains - 2rem, 3rem, 4rem",
+            colores: ["#956779", "#289673", "#296874"],
+        },
+        datos: {
+            version: "1.0243",
+            situacion: "lorem ipsum dolor sit amet consectetur adipiscing elit lorem ipsum dolor sit amet consectetur adipiscing elit",
+            uso: ["224", "20", "1748"] /* memoria, espacio, descarga, todfo en MB */
+        }
     },
 ]
 

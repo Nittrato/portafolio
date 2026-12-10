@@ -14,6 +14,16 @@ export interface ProyectoData {
     id: string;
     name: string;
     lenguajes: LenguajeItem[];
+    estilos: {
+        titulo: string;
+        cuerpo: string;
+        colores: string[];
+    };
+    datos: {
+        version: string;
+        situacion: string;
+        uso: string[];
+    }
 }
 
 /* este el la pagina [id] de los proyectos, es un tamplate que las paginas siguen */
@@ -72,13 +82,11 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                                         style={{
                                                             flex: `${porcentaje} 1 0%`,
                                                             minWidth: 0,
-                                                            borderColor: color,
                                                         }}
-                                                        className="flex flex-col justify-center items-center rounded-rounded2 border-2 bg-card"
+                                                        className="flex flex-col justify-center items-center rounded-rounded2 border-border border-2 bg-card"
                                                     >
                                                         <h4
-                                                            style={{ color }}
-                                                            className="text-h3 -rotate-90 capitalize"
+                                                            className="text-h3 -rotate-90 capitalize text-white/60"
                                                         >
                                                             {lenguaje.name}
                                                         </h4>
@@ -92,20 +100,19 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                                     style={{
                                                         flex: `${porcentaje} 1 0%`,
                                                         minWidth: 0,
-                                                        borderColor: color,
-                                                        background: `${color}30`
+                                                        background: color
                                                     }}
-                                                    className="flex flex-col justify-between p-6 rounded-rounded2 border-2 overflow-hidden"
+                                                    className="flex flex-col justify-between p-6 rounded-rounded2 overflow-hidden"
                                                 >
                                                     <h2
-                                                        style={{ color }}
-                                                        className="text-3xl font-semibold"
+
+                                                        className="text-3xl font-semibold text-black/60"
                                                     >
                                                         {porcentaje}%
                                                     </h2>
-                                                    <h4 className="text-h3 capitalize" style={{
-                                                        color: color
-                                                    }}>
+                                                    <h4 className="text-h3 capitalize text-black/60"
+
+                                                    >
                                                         {lenguaje.name}
                                                     </h4>
                                                 </div>
@@ -141,20 +148,20 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                 <div className="bg-fondo rounded-rounded2 p-screen2 border-2 border-border flex flex-col">
                                     <h1 className="text-[3rem] font-bold capitalize">Aa BbCc </h1>
                                     <div className="w-52 bg-segundario h-0.5 mb-4" />
-                                    <h4 className="text-segundario text-h4 capitalize">Titulos - Inter - 12rem</h4>
-                                    <h4 className="text-segundario text-h4 capitalize">Cuerpo - Jetbrains - 2rem, 3rem, 4rem</h4>
+                                    <h4 className="text-segundario text-h4 capitalize">Titulo: {project.estilos.titulo}</h4>
+                                    <h4 className="text-segundario text-h4 capitalize">Cuerpo: {project.estilos.cuerpo}</h4>
                                 </div>
                                 <div className="flex flex-row gap-screen flex-1">
-                                    <div className="bg-color border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center">
-                                        <h4 className="text-fondo">#54654</h4>
+                                    <div className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center" style={{ backgroundColor: project.estilos.colores[0] }}>
+                                        <h3 className="text-black/60 font-semibold text-h3">{project.estilos.colores[0]}</h3>
                                     </div>
 
-                                    <div className="bg-color border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center">
-                                        <h4 className="text-fondo">#54654</h4>
+                                    <div className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center" style={{ backgroundColor: project.estilos.colores[1] }}>
+                                        <h3 className="text-black/60 font-semibold text-h3">{project.estilos.colores[1]}</h3>
                                     </div>
 
-                                    <div className="bg-color border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center">
-                                        <h4 className="text-fondo">#54654</h4>
+                                    <div className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center" style={{ backgroundColor: project.estilos.colores[2] }} >
+                                        <h3 className="text-black/60 font-semibold text-h3">{project.estilos.colores[2]}</h3>
                                     </div>
                                 </div>
                             </section>
@@ -170,21 +177,21 @@ export default function ProyectoSection({ project }: { project: ProyectoData }) 
                                 <div className="flex flex-row gap-4">
                                     <div className="bg-card border-2 flex-1 border-border rounded-rounded2 p-6 gap-screen flex flex-col">
                                         <h4 className="text-h4 text-segundario">Uso de memoria</h4>
-                                        <h2 className="text-5xl font-bold">60<span className="text-color text-h2"> MB</span></h2>
+                                        <h2 className="text-5xl font-bold">{project.datos.uso[0]}<span className="text-color text-h2"> MB</span></h2>
                                     </div>
                                     <div className="bg-card border-2 flex-1 border-border rounded-rounded2 p-6 gap-screen flex flex-col">
-                                        <h4 className="text-h4 text-segundario">Uso de memoria</h4>
-                                        <h2 className="text-5xl font-bold">60<span className="text-color text-h2"> MB</span></h2>
+                                        <h4 className="text-h4 text-segundario">Espacio requerido</h4>
+                                        <h2 className="text-5xl font-bold">{project.datos.uso[1]}<span className="text-color text-h2"> MB</span></h2>
                                     </div>
                                     <div className="bg-card border-2 flex-1 border-border rounded-rounded2 p-6 gap-screen flex flex-col">
-                                        <h4 className="text-h4 text-segundario">Uso de memoria</h4>
-                                        <h2 className="text-5xl font-bold">60<span className="text-color text-h2"> MB</span></h2>
+                                        <h4 className="text-h4 text-segundario">Tamaño de descarga</h4>
+                                        <h2 className="text-5xl font-bold">{project.datos.uso[2]}<span className="text-color text-h2"> MB</span></h2>
                                     </div>
 
                                 </div>
                                 <div className="flex flex-col gap-2 my-2">
-                                    <h3 className="text-color text-h3">Ver. 1.0.0 <span className="text-primario">- Situacion</span></h3>
-                                    <h4 className="text-h4 text-segundario">Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum sequi esse unde corporis, reiciendis necessitatibus quisquam illo temporibus. Rerum excepturi quia cumque a reiciendis reprehenderit ipsa facilis magni esse tempore.</h4>
+                                    <h3 className="text-color text-h3">Ver. {project.datos.version} <span className="text-primario">- Situacion</span></h3>
+                                    <h4 className="text-h4 text-segundario">{project.datos.situacion}</h4>
                                 </div>
                             </section>
                         </div>
