@@ -24,8 +24,8 @@ const config: Config = {
 				segundario: '#777777',
 			},
 			borderRadius: {
-				rounded: '3.8rem',
-				rounded2: '2.8rem',
+				rounded: 'var(--radius-rounded, 3.8rem)',
+				rounded2: 'var(--radius-rounded2, 2.8rem)',
 			},
 			// espacios de pantalla
 			margin: {

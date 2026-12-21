@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
+import { lenguajesUsados } from "@/lib/data";
 import {
   Home,
   Home2,
@@ -35,6 +37,9 @@ const GRID_COLS = 16;
 const GRID_ROWS = 9;
 
 export default function Doc() {
+  const [roundedVal, setRoundedVal] = useState(3.8);
+  const [rounded2Val, setRounded2Val] = useState(2.8);
+
   return (
     <main
       id="doc"
@@ -75,12 +80,14 @@ export default function Doc() {
                 src="./docs/icono-plano.png"
                 alt="logo model"
                 className="col-start-2 col-span-3 row-start-2 row-span-3 w-full h-full"
+                draggable="false"
               />
 
               <section className="col-end-16 col-span-10 row-end-4 row-span-2 flex justify-end items-end">
                 <img
                   src="./docs/Google-flex.svg"
                   alt="texto"
+                  draggable="false"
                   className="-mb-7.5 pl-6"
                 />
               </section>
@@ -157,11 +164,164 @@ export default function Doc() {
 
         {/* section 2 - abajo */}
         <div className="flex flex-row gap-screen h-1/3">
-          <section className="bg-card border-2 border-border rounded-rounded flex justify-center items-center w-2/5">
-            <h1>caja de border radius usados</h1>
+          <section className="bg-card border-2 border-border rounded-rounded p-7 flex flex-col justify-between gap-4 w-2/5">
+            <div className="flex flex-row justify-between items-center">
+              <h3 className="text-h3">Border Radius</h3>
+              <button className="boton">
+                <Export5 size="18" color="#ffffff" />
+              </button>
+            </div>
+
+            <div className="flex flex-row gap-4 flex-1">
+              {[
+                {
+                  label: "rounded",
+                  cssVar: "--radius-rounded",
+                  value: roundedVal,
+                  onChange: setRoundedVal,
+                },
+                {
+                  label: "rounded2",
+                  cssVar: "--radius-rounded2",
+                  value: rounded2Val,
+                  onChange: setRounded2Val,
+                },
+              ].map(({ label, cssVar, value, onChange }) => {
+                const curveSize = Math.round((value / 4.5) * 28) + 6;
+                return (
+                  <div
+                    key={label}
+                    className="bg-card border-2 border-border rounded-rounded2 flex-1 p-screen flex flex-row justify-between items-center gap-3"
+                  >
+                    <div className="flex flex-col justify-evenly w-full h-full">
+                      <div className="flex flex-col gap-1">
+                        <h4 className="text-h4 text-primario">{label}</h4>
+                        <h2 className="text-4xl font-bold">
+                          {value.toFixed(1)}
+                          <span className="text-color text-h2"> rem</span>
+                        </h2>
+                      </div>
+
+                      <svg
+                        viewBox="0 0 120 40"
+                        className="w-full h-15 overflow-visible"
+                        aria-label={`Curva de ${label}`}
+                      >
+                        <line
+                          x1="0"
+                          y1="36"
+                          x2="120"
+                          y2="36"
+                          stroke="#ffffff30"
+                          strokeWidth="1"
+                        />
+                        <line
+                          x1={20 + curveSize}
+                          y1="4"
+                          x2={20 + curveSize}
+                          y2="36"
+                          stroke="#ffffff30"
+                          strokeWidth="1"
+                          strokeDasharray="2 3"
+                        />
+                        <path
+                          d={`M 20 36 Q ${20 + curveSize} 36 ${20 + curveSize} ${36 - curveSize}`}
+                          fill="none"
+                          stroke="#8FFF62"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                        <circle
+                          cx={20 + curveSize * 0.55}
+                          cy={36 - curveSize * 0.18}
+                          r="3"
+                          fill="#8FFF62"
+                        />
+                      </svg>
+                    </div>
+
+                    <input
+                      type="range"
+                      min={0.4}
+                      max={4.5}
+                      step={0.1}
+                      value={value}
+                      onChange={(e) => {
+                        const next = Number(e.target.value);
+                        onChange(next);
+                        document.documentElement.style.setProperty(
+                          cssVar,
+                          `${next}rem`,
+                        );
+                      }}
+                      style={{ writingMode: "vertical-lr", direction: "rtl" }}
+                      className="h-28 w-4 accent-color cursor-pointer"
+                      aria-label={`Ajustar ${label}`}
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </section>
-          <section className="bg-card border-2 border-border rounded-rounded flex justify-center items-center w-3/5">
-            <h1>caja de actividad</h1>
+          <section className="bg-card border-2 flex flex-col gap-screen border-border rounded-rounded p-7 w-3/5">
+            <div className="flex flex-row justify-between items-center">
+              <h3 className="text-h3">Lenguajes y api's usados</h3>
+              <button className="boton">
+                <Export5 size="18" color="#ffffff" />
+              </button>
+            </div>
+            <div className="flex flex-row gap-2 flex-1">
+              {(() => {
+                const totalDefinido = lenguajesUsados
+                  .filter((l) => l.name.toLowerCase() !== "otros")
+                  .reduce((acc, curr) => acc + (curr.porcentaje || 0), 0);
+                const resto = Math.max(0, 100 - totalDefinido);
+
+                return lenguajesUsados.map((lenguaje) => {
+                  const isOtros = lenguaje.name.toLowerCase() === "otros";
+                  const porcentaje = isOtros ? resto : lenguaje.porcentaje || 0;
+                  const color = isOtros
+                    ? "#777777"
+                    : lenguaje.color || "#ffffff";
+
+                  if (isOtros) {
+                    return (
+                      <div
+                        key={lenguaje.name}
+                        style={{
+                          flex: `${porcentaje} 1 0%`,
+                          minWidth: 0,
+                        }}
+                        className="flex flex-col justify-center items-center rounded-rounded2 border-border border-2 bg-card"
+                      >
+                        <h4 className="text-h3 -rotate-90 capitalize text-white/60">
+                          {lenguaje.name}
+                        </h4>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={lenguaje.name}
+                      style={{
+                        flex: `${porcentaje} 1 0%`,
+                        minWidth: 0,
+                        background: color,
+                      }}
+                      className="flex flex-col justify-between p-6 rounded-rounded2 overflow-hidden"
+                    >
+                      <h2 className="text-3xl font-semibold text-black/60">
+                        {porcentaje}%
+                      </h2>
+                      <h4 className="text-h3 capitalize text-black/60">
+                        {lenguaje.name}
+                      </h4>
+                    </div>
+                  );
+                });
+              })()}
+            </div>
           </section>
         </div>
       </motion.main>
