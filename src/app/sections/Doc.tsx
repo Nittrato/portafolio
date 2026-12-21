@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { lenguajesUsados } from "@/lib/data";
+import type { LenguajeItem } from "@/app/sections/Proyectopage";
 import {
   Home,
   Home2,
@@ -36,7 +36,11 @@ const ICONS = [
 const GRID_COLS = 16;
 const GRID_ROWS = 9;
 
-export default function Doc() {
+export default function Doc({
+  lenguajes = [],
+}: {
+  lenguajes?: LenguajeItem[];
+}) {
   const [roundedVal, setRoundedVal] = useState(3.8);
   const [rounded2Val, setRounded2Val] = useState(2.8);
 
@@ -272,12 +276,12 @@ export default function Doc() {
             </div>
             <div className="flex flex-row gap-2 flex-1">
               {(() => {
-                const totalDefinido = lenguajesUsados
+                const totalDefinido = lenguajes
                   .filter((l) => l.name.toLowerCase() !== "otros")
                   .reduce((acc, curr) => acc + (curr.porcentaje || 0), 0);
                 const resto = Math.max(0, 100 - totalDefinido);
 
-                return lenguajesUsados.map((lenguaje) => {
+                return lenguajes.map((lenguaje) => {
                   const isOtros = lenguaje.name.toLowerCase() === "otros";
                   const porcentaje = isOtros ? resto : lenguaje.porcentaje || 0;
                   const color = isOtros

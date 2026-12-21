@@ -1,18 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { proyecto } from "@/lib/data";
-
-// IDs en el orden de scroll real de la página: home → proyectos → doc → contacto
-const SECTION_IDS = [
-  "home",
-  ...proyecto.map((p) => `proyecto-${p.id}`),
-  "doc",
-  "contacto",
-];
+import { getProyectos, proyecto } from "@/lib/github-data";
 
 export function Navbar() {
+  const [proyectos, setProyectos] = useState(proyecto);
+  const SECTION_IDS = useMemo(
+    () => [
+      "home",
+      ...proyectos.map((p) => `proyecto-${p.id}`),
+      "doc",
+      "contacto",
+    ],
+    [proyectos],
+  );
+
+  useEffect(() => {
+    getProyectos().then(setProyectos);
+  }, []);
   const [activeId, setActiveId] = useState("home");
   const activeIdRef = useRef("home");
 
@@ -39,7 +45,7 @@ export function Navbar() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [SECTION_IDS]);
 
   // Rueda del ratón → siguiente/anterior sección
   useEffect(() => {
@@ -48,7 +54,9 @@ export function Navbar() {
     const handleWheel = (e: WheelEvent) => {
       // Si el cursor está dentro de cualquier elemento con scroll interno, no cambiar de sección
       const target = e.target as HTMLElement | null;
-      const scrollableChild = target?.closest(".overflow-y-auto, .overflow-auto, [data-scrollable]");
+      const scrollableChild = target?.closest(
+        ".overflow-y-auto, .overflow-auto, [data-scrollable]",
+      );
       if (scrollableChild && scrollableChild.id !== "scroll-container") {
         return;
       }
@@ -73,7 +81,7 @@ export function Navbar() {
 
     window.addEventListener("wheel", handleWheel, { passive: false });
     return () => window.removeEventListener("wheel", handleWheel);
-  }, []);
+  }, [SECTION_IDS]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -98,7 +106,7 @@ export function Navbar() {
 
         {/* Grupo de proyectos — dots (único grupo con animación) */}
         <div className="flex flex-col items-center gap-3 px-2 py-3 justify-center bg-card rounded-full">
-          {proyecto.map((p) => {
+          {proyectos.map((p) => {
             const isActive = `proyecto-${p.id}` === activeId;
             return (
               <button
@@ -116,8 +124,9 @@ export function Navbar() {
                     stiffness: 400,
                     damping: 30,
                   }}
-                  className={`w-5 h-5 rounded-lg block ${isActive ? "bg-primario" : "bg-segundario"
-                    }`}
+                  className={`w-5 h-5 rounded-lg block ${
+                    isActive ? "bg-primario" : "bg-segundario"
+                  }`}
                 />
               </button>
             );
@@ -170,8 +179,9 @@ function NavTextTab({
       style={{ writingMode: "vertical-rl" }}
     >
       <h2
-        className={`text-h2 font-sans uppercase tracking-widest transition-colors duration-200 ${isActive ? "text-color" : "text-segundario group-hover:text-primario"
-          }`}
+        className={`text-h2 font-sans uppercase tracking-widest transition-colors duration-200 ${
+          isActive ? "text-color" : "text-segundario group-hover:text-primario"
+        }`}
       >
         {label}
       </h2>

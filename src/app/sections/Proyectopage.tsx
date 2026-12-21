@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { proyecto } from "@/lib/data";
+import { proyecto, type GithubHistoryItem } from "@/lib/github-data";
 import { Export5, Desktop, Mobile, Iphone } from "reicon-react";
 import { GithubHistoryComponent } from "@/components/GithubHistoryComponent";
 
@@ -25,13 +25,16 @@ export interface ProyectoData {
     situacion: string;
     uso: string[];
   };
+  commits?: GithubHistoryItem[];
 }
 
 /* este el la pagina [id] de los proyectos, es un tamplate que las paginas siguen */
 export default function ProyectoSection({
   project,
+  total = proyecto.length,
 }: {
   project: ProyectoData;
+  total?: number;
 }) {
   return (
     <main
@@ -48,7 +51,7 @@ export default function ProyectoSection({
         <main className="flex flex-col flex-1 gap-6">
           {/* titulo del proyecto */}
           <h3 className="text-fondo text-h3 w-fit font-semibold bg-primario py-2 px-6 rounded-full">
-            {project.id} / {proyecto.length}
+            {project.id} / {total}
           </h3>
           <h1 className="text-h1 font-bold text-primario font-flex capitalize">
             {project.name}
@@ -132,7 +135,7 @@ export default function ProyectoSection({
                   </button>
                 </div>
                 <div className="bg-[#1f1f1f] rounded-rounded2 flex-1 border-2 border-border justify-center flex">
-                  <GithubHistoryComponent />
+                  <GithubHistoryComponent items={project.commits} />
                 </div>
               </section>
             </div>

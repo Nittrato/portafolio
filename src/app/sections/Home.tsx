@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Sticker, Github } from "reicon-react";
-import { GithubHistoryComponent } from "@/components/GithubHistoryComponent";
+import { GithubHistoryGlobal } from "@/components/GithubHistoryGlobal";
+import type { GithubHistoryItem } from "@/lib/github-data";
 import { skill } from "@/lib/data";
 
-export default function Home() {
+export default function Home({ commits }: { commits?: GithubHistoryItem[] }) {
   const [hoveredSkill, setHoveredSkill] = useState<
     (typeof skill)[number] | null
   >(null);
@@ -61,7 +62,7 @@ export default function Home() {
           </div>
 
           {/* github historial */}
-          <GithubHistoryComponent />
+          <GithubHistoryGlobal items={commits} />
 
           {/* Titulo */}
           <div className="w-4xl">
