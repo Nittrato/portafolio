@@ -70,59 +70,40 @@ export default function ProyectoSection({
                   </button>
                 </div>
                 <div className="flex flex-row gap-2 flex-1">
-                  {(() => {
-                    // Calcular suma de porcentajes de los lenguajes que sí lo tienen especificado
-                    const totalDefinido = project.lenguajes
-                      .filter((l) => l.name.toLowerCase() !== "otros")
-                      .reduce((acc, curr) => acc + (curr.porcentaje || 0), 0);
-                    const resto = Math.max(0, 100 - totalDefinido);
+                  {project.lenguajes.map((lenguaje) => {
+                    const porcentaje = lenguaje.porcentaje || 0;
+                    const color = lenguaje.color || "#ffffff";
+                    const isNarrow = porcentaje < 15;
 
-                    return project.lenguajes.map((lenguaje) => {
-                      const isOtros = lenguaje.name.toLowerCase() === "otros";
-                      const porcentaje = isOtros
-                        ? resto
-                        : lenguaje.porcentaje || 0;
-                      const color = isOtros
-                        ? "#777777"
-                        : lenguaje.color || "#ffffff";
-
-                      if (isOtros) {
-                        return (
-                          <div
-                            key={lenguaje.name}
-                            style={{
-                              flex: `${porcentaje} 1 0%`,
-                              minWidth: 0,
-                            }}
-                            className="flex flex-col justify-center items-center rounded-rounded2 border-border border-2 bg-card"
-                          >
-                            <h4 className="text-h3 -rotate-90 capitalize text-white/60">
-                              {lenguaje.name}
-                            </h4>
-                          </div>
-                        );
-                      }
-
-                      return (
-                        <div
-                          key={lenguaje.name}
-                          style={{
-                            flex: `${porcentaje} 1 0%`,
-                            minWidth: 0,
-                            background: color,
-                          }}
-                          className="flex flex-col justify-between p-6 rounded-rounded2 overflow-hidden"
+                    return (
+                      <div
+                        key={lenguaje.name}
+                        style={{
+                          flex: `${porcentaje} 1 0%`,
+                          minWidth: 0,
+                          background: color,
+                        }}
+                        className={`flex flex-col justify-between rounded-rounded2 overflow-hidden ${
+                          isNarrow ? "items-center py-6 px-2" : "p-6"
+                        }`}
+                      >
+                        <h2
+                          className={`text-3xl font-semibold text-black/60 ${
+                            isNarrow ? "[writing-mode:vertical-rl]" : ""
+                          }`}
                         >
-                          <h2 className="text-3xl font-semibold text-black/60">
-                            {porcentaje}%
-                          </h2>
-                          <h4 className="text-h3 capitalize text-black/60">
-                            {lenguaje.name}
-                          </h4>
-                        </div>
-                      );
-                    });
-                  })()}
+                          {porcentaje}%
+                        </h2>
+                        <h4
+                          className={`text-h3 capitalize text-black/60 ${
+                            isNarrow ? "[writing-mode:vertical-rl]" : ""
+                          }`}
+                        >
+                          {lenguaje.name}
+                        </h4>
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 

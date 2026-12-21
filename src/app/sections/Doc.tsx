@@ -12,9 +12,9 @@ import {
   Iphone,
   Sticker,
   Github,
-  User,
-  Search,
-  Heart,
+  TailwindCss,
+  Figma,
+  Nextjs,
   Star,
 } from "reicon-react";
 
@@ -26,9 +26,9 @@ const ICONS = [
   { name: "Iphone", Icon: Iphone },
   { name: "Sticker", Icon: Sticker },
   { name: "Github", Icon: Github },
-  { name: "User", Icon: User },
-  { name: "Search", Icon: Search },
-  { name: "Heart", Icon: Heart },
+  { name: "TailwindCss", Icon: TailwindCss },
+  { name: "Figma", Icon: Figma },
+  { name: "Nextjs", Icon: Nextjs },
   { name: "Star", Icon: Star },
   { name: "Home", Icon: Home },
 ];
@@ -274,36 +274,12 @@ export default function Doc({
                 <Export5 size="18" color="#ffffff" />
               </button>
             </div>
-            <div className="flex flex-row gap-2 flex-1">
-              {(() => {
-                const totalDefinido = lenguajes
-                  .filter((l) => l.name.toLowerCase() !== "otros")
-                  .reduce((acc, curr) => acc + (curr.porcentaje || 0), 0);
-                const resto = Math.max(0, 100 - totalDefinido);
-
-                return lenguajes.map((lenguaje) => {
-                  const isOtros = lenguaje.name.toLowerCase() === "otros";
-                  const porcentaje = isOtros ? resto : lenguaje.porcentaje || 0;
-                  const color = isOtros
-                    ? "#777777"
-                    : lenguaje.color || "#ffffff";
-
-                  if (isOtros) {
-                    return (
-                      <div
-                        key={lenguaje.name}
-                        style={{
-                          flex: `${porcentaje} 1 0%`,
-                          minWidth: 0,
-                        }}
-                        className="flex flex-col justify-center items-center rounded-rounded2 border-border border-2 bg-card"
-                      >
-                        <h4 className="text-h3 -rotate-90 capitalize text-white/60">
-                          {lenguaje.name}
-                        </h4>
-                      </div>
-                    );
-                  }
+            <div className="flex flex-row  h-full gap-screen">
+              <div className="flex flex-row gap-2 flex-1">
+                {lenguajes.map((lenguaje) => {
+                  const porcentaje = lenguaje.porcentaje || 0;
+                  const color = lenguaje.color || "#ffffff";
+                  const isNarrow = porcentaje < 15;
 
                   return (
                     <div
@@ -313,18 +289,47 @@ export default function Doc({
                         minWidth: 0,
                         background: color,
                       }}
-                      className="flex flex-col justify-between p-6 rounded-rounded2 overflow-hidden"
+                      className={`flex flex-col justify-between rounded-rounded2 overflow-hidden ${
+                        isNarrow ? "items-center py-6 px-2" : "p-6"
+                      }`}
                     >
-                      <h2 className="text-3xl font-semibold text-black/60">
+                      <h2
+                        className={`text-3xl font-semibold text-black/60 ${
+                          isNarrow ? "[writing-mode:vertical-rl]" : ""
+                        }`}
+                      >
                         {porcentaje}%
                       </h2>
-                      <h4 className="text-h3 capitalize text-black/60">
+                      <h4
+                        className={`text-h3 capitalize text-black/60 ${
+                          isNarrow ? "[writing-mode:vertical-rl]" : ""
+                        }`}
+                      >
                         {lenguaje.name}
                       </h4>
                     </div>
                   );
-                });
-              })()}
+                })}
+              </div>
+              <div className="flex bg-card rounded-rounded2 border-2 border-border flex-col p-screen2 gap-screen">
+                <div className="flex flex-row gap-screen  justify-center">
+                  <div className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center items-center p-screen w-fit">
+                    <Nextjs size={28} color="white" />
+                  </div>
+                  <div className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center items-center p-screen w-fit">
+                    <TailwindCss size={28} color="white" />
+                  </div>
+                  <div className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center items-center p-screen w-fit">
+                    <Figma size={28} color="white" />
+                  </div>
+                </div>
+                <div className="flex w-96">
+                  <h3 className="text-h3">
+                    Se uso next js 18, con tailwind para los estilos, Figma para
+                    el prototipado y la api de "GitHub Stats API"
+                  </h3>
+                </div>
+              </div>
             </div>
           </section>
         </div>
