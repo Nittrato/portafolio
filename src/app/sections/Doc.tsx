@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import type { LenguajeItem } from "@/app/sections/Proyectopage";
 import {
-  Home,
   Home2,
   Export5,
   Desktop,
@@ -15,7 +14,8 @@ import {
   TailwindCss,
   Figma,
   Nextjs,
-  Star,
+  Restart,
+  Home,
 } from "reicon-react";
 
 const ICONS = [
@@ -26,10 +26,10 @@ const ICONS = [
   { name: "Iphone", Icon: Iphone },
   { name: "Sticker", Icon: Sticker },
   { name: "Github", Icon: Github },
-  { name: "TailwindCss", Icon: TailwindCss },
+  { name: "Tailwind", Icon: TailwindCss },
   { name: "Figma", Icon: Figma },
   { name: "Nextjs", Icon: Nextjs },
-  { name: "Star", Icon: Star },
+  { name: "Restart", Icon: Restart },
   { name: "Home", Icon: Home },
 ];
 
@@ -148,7 +148,7 @@ export default function Doc({
           <section className="bg-card border-2 border-border rounded-rounded flex flex-col justify-evenly items-center w-1/3 p-screen2 gap-10">
             <button
               onClick={() => window.open("https://reicon.dev/icons")}
-              className="flex w-full h-full anim cursor-pointer bg-card border-2 border-border rounded-rounded justify-center items-center"
+              className="flex w-full h-full anim cursor-pointer bg-card border-2 border-border rounded-rounded2 justify-center items-center"
             >
               <img src="./docs/icons-fuente.svg" alt="fuente de iconos" />
             </button>
@@ -171,8 +171,24 @@ export default function Doc({
           <section className="bg-card border-2 border-border rounded-rounded p-7 flex flex-col gap-4 w-2/5">
             <div className="flex flex-row justify-between items-center">
               <h3 className="text-h3">Border Radius</h3>
-              <button className="boton">
-                <Export5 size="18" color="#ffffff" />
+              <button
+                type="button"
+                className="boton anim"
+                aria-label="Resetear border radius"
+                onClick={() => {
+                  setRoundedVal(3.8);
+                  setRounded2Val(2.8);
+                  document.documentElement.style.setProperty(
+                    "--radius-rounded",
+                    "3.8rem",
+                  );
+                  document.documentElement.style.setProperty(
+                    "--radius-rounded2",
+                    "2.8rem",
+                  );
+                }}
+              >
+                <Restart size="18" color="#ffffff" />
               </button>
             </div>
 
