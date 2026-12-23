@@ -173,6 +173,7 @@ export async function getProyectos(username = "Nittrato") {
           ...base,
           id: String(index + 1),
           name: repo.title,
+          commitsUrl: `https://github.com/${username}/${repo.title}/commits`,
           lenguajes: lenguajes ?? base.lenguajes,
           commits,
         };

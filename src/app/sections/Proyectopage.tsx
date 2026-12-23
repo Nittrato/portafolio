@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { proyecto, type GithubHistoryItem } from "@/lib/github-data";
-import { Export5, Desktop, Mobile, Iphone } from "reicon-react";
+import { Export5, InfoCircle, Desktop, Mobile, Iphone } from "reicon-react";
 import { GithubHistoryComponent } from "@/components/GithubHistoryComponent";
 
 export interface LenguajeItem {
@@ -26,6 +26,7 @@ export interface ProyectoData {
     uso: string[];
   };
   commits?: GithubHistoryItem[];
+  commitsUrl?: string;
 }
 
 /* este el la pagina [id] de los proyectos, es un tamplate que las paginas siguen */
@@ -66,7 +67,7 @@ export default function ProyectoSection({
                 <div className="flex flex-row justify-between items-center">
                   <h3 className="text-h3">Lenguajes usados</h3>
                   <button className="boton">
-                    <Export5 size="18" color="#ffffff" />
+                    <InfoCircle size="20" color="#ffffff" />
                   </button>
                 </div>
                 <div className="flex flex-row gap-2 flex-1">
@@ -111,9 +112,21 @@ export default function ProyectoSection({
               <section className="bg-card border-2 flex flex-col gap-screen border-border rounded-rounded p-7 w-2/5">
                 <div className="flex flex-row justify-between items-center">
                   <h3 className="text-h3">Historial de Github</h3>
-                  <button className="boton">
-                    <Export5 size="18" color="#ffffff" />
-                  </button>
+                  {project.commitsUrl ? (
+                    <a
+                      href={project.commitsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="boton anim"
+                      aria-label={`Ver commits de ${project.name} en GitHub`}
+                    >
+                      <Export5 size="20" color="#ffffff" />
+                    </a>
+                  ) : (
+                    <button className="boton anim" type="button" disabled>
+                      <Export5 size="20" color="#ffffff" />
+                    </button>
+                  )}
                 </div>
                 <div className="bg-[#1f1f1f] rounded-rounded2 flex-1 border-2 border-border overflow-hidden">
                   <GithubHistoryComponent items={project.commits} />
@@ -128,7 +141,7 @@ export default function ProyectoSection({
                 <div className="flex flex-row justify-between items-center">
                   <h3 className="text-h3">Estilos usados</h3>
                   <button className="boton">
-                    <Export5 size="18" color="#ffffff" />
+                    <InfoCircle size="20" color="#ffffff" />
                   </button>
                 </div>
                 <div className="bg-fondo rounded-rounded2 p-screen2 border-2 border-border flex flex-col">
@@ -176,7 +189,7 @@ export default function ProyectoSection({
                 <div className="flex flex-row justify-between items-center">
                   <h3 className="text-h3">Datos tecnicos</h3>
                   <button className="boton">
-                    <Export5 size="18" color="#ffffff" />
+                    <InfoCircle size="20" color="#ffffff" />
                   </button>
                 </div>
                 <div className="flex flex-row gap-4">
@@ -225,20 +238,20 @@ export default function ProyectoSection({
           <section className="flex flex-row justify-between w-full items-center ">
             <div className="flex flex-row p-1 bg-card border-2 border-border rounded-rounded">
               <button className="bg-color rounded-rounded py-2.5 px-4 text-fondo flex flex-row items-center gap-2">
-                <Iphone size="18" color="#222222" />
+                <Iphone size="20" color="#222222" />
                 <h4 className="text-h4 text-fondo">Iphone</h4>
               </button>
               <button className="py-2.5 px-4 text-fondo flex flex-row items-center gap-2">
-                <Mobile size="18" color="#ffffff" />
+                <Mobile size="20" color="#ffffff" />
                 <h4 className="text-h4 text-primario">Android</h4>
               </button>
               <button className="py-2.5 px-4 text-fondo flex flex-row items-center gap-2">
-                <Desktop size="18" color="#ffffff" />
+                <Desktop size="20" color="#ffffff" />
                 <h4 className="text-h4 text-primario">Web</h4>
               </button>
             </div>
             <button className="boton h-fit">
-              <Export5 size="18" color="#ffffff" />
+              <Export5 size="20" color="#ffffff" />
             </button>
           </section>
           <section className="bg-fondo border-2 border-border rounded-rounded flex-1 p-screen">

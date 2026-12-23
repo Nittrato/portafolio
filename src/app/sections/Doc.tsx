@@ -15,7 +15,7 @@ import {
   Figma,
   Nextjs,
   Restart,
-  Home,
+  InfoCircle,
 } from "reicon-react";
 
 const ICONS = [
@@ -30,7 +30,7 @@ const ICONS = [
   { name: "Figma", Icon: Figma },
   { name: "Nextjs", Icon: Nextjs },
   { name: "Restart", Icon: Restart },
-  { name: "Home", Icon: Home },
+  { name: "InfoCircle", Icon: InfoCircle },
 ];
 
 const GRID_COLS = 16;
@@ -188,7 +188,7 @@ export default function Doc({
                   );
                 }}
               >
-                <Restart size="18" color="#ffffff" />
+                <Restart size="20" color="#ffffff" />
               </button>
             </div>
 
@@ -287,7 +287,7 @@ export default function Doc({
             <div className="flex flex-row justify-between items-center">
               <h3 className="text-h3">Lenguajes y api's usados</h3>
               <button className="boton">
-                <Export5 size="18" color="#ffffff" />
+                <InfoCircle size="20" color="#ffffff" />
               </button>
             </div>
 
