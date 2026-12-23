@@ -88,8 +88,8 @@ export default function ProyectoSection({
                         }`}
                       >
                         <h2
-                          className={`text-3xl font-semibold text-black/60 ${
-                            isNarrow ? "[writing-mode:vertical-rl]" : ""
+                          className={`text-4xl font-semibold text-black/60 ${
+                            isNarrow ? "[writing-mode:vertical-rl] text-xl" : ""
                           }`}
                         >
                           {porcentaje}%
@@ -115,7 +115,7 @@ export default function ProyectoSection({
                     <Export5 size="18" color="#ffffff" />
                   </button>
                 </div>
-                <div className="bg-[#1f1f1f] rounded-rounded2 flex-1 border-2 border-border justify-center flex">
+                <div className="bg-[#1f1f1f] rounded-rounded2 flex-1 border-2 border-border overflow-hidden">
                   <GithubHistoryComponent items={project.commits} />
                 </div>
               </section>

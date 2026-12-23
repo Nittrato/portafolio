@@ -24,12 +24,12 @@ export function GithubHistoryGlobal({
     setNow(Date.now());
   }, []);
   return (
-    <div className="relative w-120 overflow-hidden rounded-2xl">
+    <div className="relative w-120">
       {/* Contenedor scrolleable */}
       <div
         data-scrollable
         onWheel={(e) => e.stopPropagation()}
-        className="max-h-80 p-3 flex flex-col py-8 overscroll-contain overflow-y-auto scrollbar-none scroll-smooth"
+        className="max-h-80 p-3 flex flex-col pb-8 overscroll-contain overflow-y-auto scrollbar-none scroll-smooth"
       >
         {items.map((history, index) => {
           const isFirst = index === 0;

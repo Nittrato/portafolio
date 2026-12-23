@@ -24,7 +24,7 @@ export function GithubHistoryComponent({
     setNow(Date.now());
   }, []);
   return (
-    <div className="relative w-120 overflow-hidden rounded-2xl">
+    <div className="relative w-full px-screen">
       {/* Contenedor scrolleable */}
       <div
         data-scrollable

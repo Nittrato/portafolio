@@ -158,7 +158,7 @@ export default function Doc({
                   key={name}
                   className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center pt-3 gap-1 items-center w-24 h-24"
                 >
-                  <Icon size={28} color="white" />
+                  <Icon size={25} color="white" />
                   <h4 className="text-primario text-h4">{name}</h4>
                 </div>
               ))}
@@ -168,7 +168,7 @@ export default function Doc({
 
         {/* section 2 - abajo */}
         <div className="flex flex-row gap-screen h-1/3">
-          <section className="bg-card border-2 border-border rounded-rounded p-7 flex flex-col justify-between gap-4 w-2/5">
+          <section className="bg-card border-2 border-border rounded-rounded p-7 flex flex-col gap-4 w-2/5">
             <div className="flex flex-row justify-between items-center">
               <h3 className="text-h3">Border Radius</h3>
               <button className="boton">
@@ -274,7 +274,8 @@ export default function Doc({
                 <Export5 size="18" color="#ffffff" />
               </button>
             </div>
-            <div className="flex flex-row  h-full gap-screen">
+
+            <div className="flex flex-row gap-screen flex-1">
               <div className="flex flex-row gap-2 flex-1">
                 {lenguajes.map((lenguaje) => {
                   const porcentaje = lenguaje.porcentaje || 0;
@@ -294,8 +295,8 @@ export default function Doc({
                       }`}
                     >
                       <h2
-                        className={`text-3xl font-semibold text-black/60 ${
-                          isNarrow ? "[writing-mode:vertical-rl]" : ""
+                        className={`text-4xl font-semibold text-black/60 ${
+                          isNarrow ? "[writing-mode:vertical-rl] text-xl" : ""
                         }`}
                       >
                         {porcentaje}%
@@ -311,24 +312,23 @@ export default function Doc({
                   );
                 })}
               </div>
-              <div className="flex bg-card rounded-rounded2 border-2 border-border flex-col p-screen2 gap-screen">
-                <div className="flex flex-row gap-screen  justify-center">
+              <div className="flex bg-card rounded-rounded2 border-2 border-border flex-col p-screen w-lg gap-screen">
+                <div className="flex flex-row gap-screen justify-center">
                   <div className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center items-center p-screen w-fit">
-                    <Nextjs size={28} color="white" />
+                    <Nextjs size={25} color="white" />
                   </div>
                   <div className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center items-center p-screen w-fit">
-                    <TailwindCss size={28} color="white" />
+                    <TailwindCss size={25} color="white" />
                   </div>
                   <div className="flex flex-col bg-card border-2 border-border rounded-4xl justify-center items-center p-screen w-fit">
-                    <Figma size={28} color="white" />
+                    <Figma size={25} color="white" />
                   </div>
                 </div>
-                <div className="flex w-96">
-                  <h3 className="text-h3">
-                    Se uso next js 18, con tailwind para los estilos, Figma para
-                    el prototipado y la api de "GitHub Stats API"
-                  </h3>
-                </div>
+
+                <h3 className="text-h3">
+                  Se uso next js 18, con tailwind para los estilos, Figma para
+                  el prototipado y la api de "GitHub Stats API"
+                </h3>
               </div>
             </div>
           </section>
