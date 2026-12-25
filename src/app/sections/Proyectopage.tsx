@@ -29,6 +29,22 @@ export interface ProyectoData {
   commitsUrl?: string;
 }
 
+function isDarkColor(hex: string): boolean {
+  const clean = hex.replace("#", "").trim();
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean;
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) return false;
+  const r = parseInt(full.slice(0, 2), 16);
+  const g = parseInt(full.slice(2, 4), 16);
+  const b = parseInt(full.slice(4, 6), 16);
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.5;
+}
+
 /* este el la pagina [id] de los proyectos, es un tamplate que las paginas siguen */
 export default function ProyectoSection({
   project,
@@ -145,8 +161,12 @@ export default function ProyectoSection({
                   </button>
                 </div>
                 <div className="bg-fondo rounded-rounded2 p-screen2 border-2 border-border flex flex-col">
-                  <h1 className="text-[3rem] font-bold capitalize">Aa BbCc </h1>
-                  <div className="w-52 bg-segundario h-0.5 mb-4" />
+                  <h1 className="text-[4.5rem] font-bold leading-16">
+                    Aa<span className="text-[3rem] font-medium">Bb</span>
+                    <span className="text-[2rem] font-light">Cc</span>
+                  </h1>
+
+                  <div className="w-52 bg-segundario h-0.5 mb-3" />
                   <h4 className="text-segundario text-h4 capitalize">
                     Titulo: {project.estilos.titulo}
                   </h4>
@@ -155,32 +175,21 @@ export default function ProyectoSection({
                   </h4>
                 </div>
                 <div className="flex flex-row gap-screen flex-1">
-                  <div
-                    className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center"
-                    style={{ backgroundColor: project.estilos.colores[0] }}
-                  >
-                    <h3 className="text-black/60 font-semibold text-h3">
-                      {project.estilos.colores[0]}
-                    </h3>
-                  </div>
-
-                  <div
-                    className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center"
-                    style={{ backgroundColor: project.estilos.colores[1] }}
-                  >
-                    <h3 className="text-black/60 font-semibold text-h3">
-                      {project.estilos.colores[1]}
-                    </h3>
-                  </div>
-
-                  <div
-                    className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center"
-                    style={{ backgroundColor: project.estilos.colores[2] }}
-                  >
-                    <h3 className="text-black/60 font-semibold text-h3">
-                      {project.estilos.colores[2]}
-                    </h3>
-                  </div>
+                  {project.estilos.colores.slice(0, 3).map((color, idx) => (
+                    <div
+                      key={`${color}-${idx}`}
+                      className="border-2 border-border rounded-rounded2 flex-1 flex justify-center items-center"
+                      style={{ backgroundColor: color }}
+                    >
+                      <h3
+                        className={`font-semibold text-h3 ${
+                          isDarkColor(color) ? "text-white/80" : "text-black/60"
+                        }`}
+                      >
+                        {color}
+                      </h3>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -220,11 +229,8 @@ export default function ProyectoSection({
                   </div>
                 </div>
                 <div className="flex flex-col gap-2 my-2">
-                  <h3 className="text-color text-h3">
-                    Ver. {project.datos.version}{" "}
-                    <span className="text-primario">- Situacion</span>
-                  </h3>
-                  <h4 className="text-h4 text-segundario">
+                  <h3 className="text-primario text-h3">Situación:</h3>
+                  <h4 className="text-h3 text-segundario">
                     {project.datos.situacion}
                   </h4>
                 </div>

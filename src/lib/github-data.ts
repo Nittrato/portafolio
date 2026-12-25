@@ -19,49 +19,46 @@ export interface GithubRepo {
 export const proyecto = [
   {
     id: "1",
-    name: "",
+    name: "Cartera",
     lenguajes: [] as { name: string; porcentaje?: number; color?: string }[],
     estilos: {
-      titulo: "Inter - 12rem",
-      cuerpo: "Jetbrains - 2rem, 3rem, 4rem",
-      colores: ["#456779", "#789673", "#896874"],
+      titulo: "Pixel Bus - 2.5rem",
+      cuerpo: "Ios Sans - 1.8rem, 1.2rem, 1rem",
+      colores: ["#5A54FF", "#1E1C2C", "#111018"],
     },
     datos: {
-      version: "1.0243",
       situacion:
-        "lorem ipsum dolor sit amet consectetur adipiscing elit lorem ipsum dolor sit amet consectetur adipiscing elit",
+        "Es una app de gestion de contraseñas y tarjetas de credito y debito, ademas de documentos personales, todo se guarda en local",
       uso: ["4", "50", "48"] /* memoria, espacio, descarga, todfo en MB */,
     },
   },
   {
     id: "2",
-    name: "",
+    name: "quiz-flag",
     lenguajes: [] as { name: string; porcentaje?: number; color?: string }[],
     estilos: {
-      titulo: "Inter - 12rem",
-      cuerpo: "Jetbrains - 2rem, 3rem, 4rem",
-      colores: ["#ffff22", "#078753", "#845455"],
+      titulo: "SF Pro - 2.5rem",
+      cuerpo: "Doto Rounded - 1.8rem, 1.4rem, 1.2rem",
+      colores: ["#a1ec3c", "#c6d0b6", "#131117"],
     },
     datos: {
-      version: "1.0243",
       situacion:
-        "lorem ipsum dolor sit amet consectetur adipiscing elit lorem ipsum dolor sit amet consectetur adipiscing elit",
+        "Es basicamente un juego offline de banderas, tiene partidas rapidas, niveles, records de puntos, timers, separacion por continentes, desactivacion de islas, timers, etc. es un juego bastante basico pero adictivo, lo hice para practicar mi logica de programacion y memoria visual",
       uso: ["24", "60", "148"] /* memoria, espacio, descarga, todfo en MB */,
     },
   },
   {
     id: "3",
-    name: "",
+    name: "Entreno-app",
     lenguajes: [] as { name: string; porcentaje?: number; color?: string }[],
     estilos: {
-      titulo: "Inter - 12rem",
-      cuerpo: "Jetbrains - 2rem, 3rem, 4rem",
-      colores: ["#956779", "#289673", "#296874"],
+      titulo: "Google sansFlex - 3rem",
+      cuerpo: "Google sansFlex - 1.8rem, 1.2rem, 1rem",
+      colores: ["#21c063", "#7faa96", "#0a1810"],
     },
     datos: {
-      version: "1.0243",
       situacion:
-        "lorem ipsum dolor sit amet consectetur adipiscing elit lorem ipsum dolor sit amet consectetur adipiscing elit",
+        "Una app de rutina de ejercicios en casa y en Gym, con temporizador, descanzos y series. tiene calendario y progreso mensual",
       uso: ["224", "20", "1748"] /* memoria, espacio, descarga, todfo en MB */,
     },
   },
